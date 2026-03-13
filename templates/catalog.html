@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📖 Каталог сортов</h2>
+<section class="grid">
+{% for v in varieties %}
+  <article class="card hover">
+    <h3>{{ v.name }}</h3>
+    <p>{{ v.category }} · {{ v.shu_min }}–{{ v.shu_max }} SHU</p>
+    <p>🌡️ {{ v.optimal_temperature }} · 🕒 {{ v.maturity_days }} дней</p>
+    <p>{{ v.description }}</p>
+  </article>
+{% endfor %}
+</section>
+<section class="card">
+  <h3>➕ Добавить свой сорт</h3>
+  <form id="varietyForm">
+    <input name="name" placeholder="Название" required>
+    <input name="shu_min" type="number" placeholder="SHU min" required>
+    <input name="shu_max" type="number" placeholder="SHU max" required>
+    <input name="category" placeholder="Категория" required>
+    <button>Сохранить</button>
+  </form>
+</section>
+{% endblock %}

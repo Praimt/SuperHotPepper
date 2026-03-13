@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>🏠 Дашборд</h2>
+<section class="grid">
+  <article class="card">
+    <h3>🔥 Шкала остроты</h3>
+    {% for v in varieties %}
+      <div class="heat-row"><span>{{ v.name }}</span><progress max="2200000" value="{{ v.shu_max }}"></progress><small>{{ v.shu_min }}-{{ v.shu_max }} SHU</small></div>
+    {% endfor %}
+  </article>
+  <article class="card">
+    <h3>🌱 Активные растения</h3>
+    {% for p in plants %}
+      <div class="plant-row">
+        <strong>{{ p.nickname }}</strong> — {{ p.variety.name }}
+        <div>Возраст: {{ (today - p.planted_at).days }} дней | Статус: {{ p.status }}</div>
+      </div>
+    {% endfor %}
+  </article>
+  <article class="card">
+    <h3>📅 Ближайшие события</h3>
+    <ul>{% for e in events %}<li>{{ e.title }} — {{ e.starts_at.strftime('%d.%m %H:%M') }}</li>{% endfor %}</ul>
+  </article>
+  <article class="card">
+    <h3>📈 Мини-график урожая</h3>
+    <canvas id="harvestChart" width="400" height="200"></canvas>
+  </article>
+</section>
+{% endblock %}
