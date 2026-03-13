@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuperHotPepper</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>🌶️ SuperHotPepper</h1>
+    <nav>
+      <a href="/">Дашборд</a>
+      <a href="/catalog">Каталог сортов</a>
+    </nav>
+    <button id="themeToggle">Сменить тему</button>
+  </aside>
+  <main class="content">{% block content %}{% endblock %}</main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
